@@ -358,6 +358,16 @@ describe("BadgesController", () => {
             expect(res.status).toHaveBeenCalledWith(204);
             expect(res.send).toHaveBeenCalledWith();
         });
+
+        test("PropagatesError_WhenDatabaseFails", async() => {
+            mocks.findByPk.mockRejectedValue(new Error("db down"));
+            const req = { params: { id: "some-id" } } as unknown as Request;
+            const res = makeRes();
+
+            await expect(BadgesController.deleteById(req, res)).rejects.toThrow("db down");
+
+            expect(res.status).not.toHaveBeenCalled();
+        })
     });
 
     describe("getAll", () => {
