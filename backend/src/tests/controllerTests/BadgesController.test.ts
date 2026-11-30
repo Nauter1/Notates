@@ -292,6 +292,26 @@ describe("BadgesController", () => {
                 error: "Failed to update badge"
             });
         });
+        test("Return_500_WhenUpdateFails", async() => {
+            const id = "01a18710-a6c5-73c8-b9bc-f07aeb27dcc4";
+            const update = vi.fn().mockRejectedValue(new Error("update failed"));
+            const badge = { id, Title: "Old title", Description: "Old description", update };
+            mocks.findByPk.mockResolvedValue(badge);
+
+            const req = {
+                params: { id },
+                body: { Title: "New title", Description: "New description" }
+            } as unknown as Request;
+            const res = makeRes();
+
+            await BadgesController.modifyById(req, res);
+
+            expect(update).toHaveBeenCalledOnce();
+            expect(res.status).toHaveBeenCalledWith(500);
+            expect(res.json).toHaveBeenCalledWith({
+                error: "Failed to update badge"
+            });
+        });
     });
 
     describe("deleteById", () => {
