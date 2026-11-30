@@ -129,6 +129,30 @@ describe("BadgesController", () => {
             expect(res.status).toHaveBeenCalledWith(201);
             expect(res.json).toHaveBeenCalledWith(created);
         });
+        test("Create_GeneratesUuidv7Id", async () => {
+            const created = { id: "whatever" };
+            mocks.create.mockResolvedValue(created);
+
+            const req = {
+                body: {
+                    Title: "Verified Artist",
+                    Description: "Awarded to verified artists on Notates",
+                }
+            } as unknown as Request;
+            const res = makeRes();
+
+            await BadgesController.create(req, res);
+
+            expect(mocks.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    id: expect.stringMatching(
+                        /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+                    ),
+                })
+            );
+            expect(res.status).toHaveBeenCalledWith(201);
+            expect(res.json).toHaveBeenCalledWith(created);
+        });
     });
 
     describe("getBadge", () => {
@@ -359,7 +383,7 @@ describe("BadgesController", () => {
             expect(res.send).toHaveBeenCalledWith();
         });
 
-        test("PropagatesError_WhenDatabaseFails", async() => {
+        test("PropagatesError_WhenDatabaseFails", async () => {
             mocks.findByPk.mockRejectedValue(new Error("db down"));
             const req = { params: { id: "some-id" } } as unknown as Request;
             const res = makeRes();
@@ -367,7 +391,7 @@ describe("BadgesController", () => {
             await expect(BadgesController.deleteById(req, res)).rejects.toThrow("db down");
 
             expect(res.status).not.toHaveBeenCalled();
-        })
+        });
     });
 
     describe("getAll", () => {
