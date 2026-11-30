@@ -129,6 +129,30 @@ describe("BadgesController", () => {
             expect(res.status).toHaveBeenCalledWith(201);
             expect(res.json).toHaveBeenCalledWith(created);
         });
+        test("Create_GeneratesUuidv7Id", async () => {
+            const created = { id: "whatever" };
+            mocks.create.mockResolvedValue(created);
+
+            const req = {
+                body: {
+                    Title: "Verified Artist",
+                    Description: "Awarded to verified artists on Notates",
+                }
+            } as unknown as Request;
+            const res = makeRes();
+
+            await BadgesController.create(req, res);
+
+            expect(mocks.create).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    id: expect.stringMatching(
+                        /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+                    ),
+                })
+            );
+            expect(res.status).toHaveBeenCalledWith(201);
+            expect(res.json).toHaveBeenCalledWith(created);
+        });
     });
 
     describe("getBadge", () => {
@@ -292,6 +316,26 @@ describe("BadgesController", () => {
                 error: "Failed to update badge"
             });
         });
+        test("Return_500_WhenUpdateFails", async() => {
+            const id = "01a18710-a6c5-73c8-b9bc-f07aeb27dcc4";
+            const update = vi.fn().mockRejectedValue(new Error("update failed"));
+            const badge = { id, Title: "Old title", Description: "Old description", update };
+            mocks.findByPk.mockResolvedValue(badge);
+
+            const req = {
+                params: { id },
+                body: { Title: "New title", Description: "New description" }
+            } as unknown as Request;
+            const res = makeRes();
+
+            await BadgesController.modifyById(req, res);
+
+            expect(update).toHaveBeenCalledOnce();
+            expect(res.status).toHaveBeenCalledWith(500);
+            expect(res.json).toHaveBeenCalledWith({
+                error: "Failed to update badge"
+            });
+        });
     });
 
     describe("deleteById", () => {
@@ -337,6 +381,16 @@ describe("BadgesController", () => {
             expect(destroy).toHaveBeenCalledOnce();
             expect(res.status).toHaveBeenCalledWith(204);
             expect(res.send).toHaveBeenCalledWith();
+        });
+
+        test("PropagatesError_WhenDatabaseFails", async () => {
+            mocks.findByPk.mockRejectedValue(new Error("db down"));
+            const req = { params: { id: "some-id" } } as unknown as Request;
+            const res = makeRes();
+
+            await expect(BadgesController.deleteById(req, res)).rejects.toThrow("db down");
+
+            expect(res.status).not.toHaveBeenCalled();
         });
     });
 
