@@ -46,12 +46,12 @@ export default (app: express.Express): void => {
 
     app.route("/users")
         .post(checkRequestBody, UserController.create)         // C reate
-        .get(UserController.getAll)          // R ead
+        .get(jwtAuth,UserController.getAll)          // R ead
 
     app.route("/users/:id")
-        .delete(UserController.deleteById)   // D elete
-        .get(UserController.getById)
-        .put(checkRequestBody, UserController.modifyById)      // U pdate
+        .delete(jwtAuth,UserController.deleteById)   // D elete
+        .get(jwtAuth,UserController.getById)
+        .put(jwtAuth,checkRequestBody, UserController.modifyById)      // U pdate
 
     
 

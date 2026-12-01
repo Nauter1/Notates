@@ -34,20 +34,26 @@ const UsersController = {
 
     },
     async getAll(req: express.Request, res: express.Response) {
+        console.log("getall!!!!")
         if (!res.locals.userId){
             console.log("RES LOCALS FAILED !!")
             return res.status(403).send({error: "Access denied"})
         }
+        console.log("getting handler")
         const handler = await db.users.findByPk(res.locals.userId)
         if (!handler) {
             return res.status(403).send({error:"Access denied"})
         } 
         let users;
+        console.log("is handler admin")
         if(handler?.AccountType === "admin") {
+            console.log("handler is admin")
             users = await db.users.findAll();
         } else {
+            console.log("handler no admin")
             users = [handler]
         }
+        console.log("returning")
         return res.status(200).send(users.map(
             ({id, UserName, AccountType, EmailAddress }) => {return {id, UserName, AccountType, EmailAddress}}
         ))
@@ -67,6 +73,7 @@ const UsersController = {
                 error: "Missing parameters, please review data",
                 missing: missingFields
             });
+        }
         if (req.params.id !== res.locals.userId) {
             return res.status(403).send({error:"Access denied"})
         }

@@ -20,6 +20,7 @@ async function loadUsers(){
 
     try {
         users.value = await usersServices.getAll()
+        console.log(users.value)
     } catch (err) {
         error.value = "Cant load users"
         console.error(err)

@@ -3,7 +3,7 @@ import JWT from "jsonwebtoken"
 
 const jwtAuth = (req: Request, res: Response, next: NextFunction) => {
     const token = req.cookies?.accessToken
-
+    console.log("auth!!!")
     if (!token || typeof token !== "string"){
         return res.status(401).send({
             error: "You must be logged in"
@@ -23,6 +23,7 @@ const jwtAuth = (req: Request, res: Response, next: NextFunction) => {
             return res.status(401).send({error: "token invalid"})
         }
         res.locals.userId = String(decoded.sub)
+        next();
     } catch {
         return res.status(401).send({error: "session is either invalid or expired"})
     }

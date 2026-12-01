@@ -88,7 +88,9 @@ const { user, logout } = useAuth()
     </nav>
     </header>
     <main>
-      <RouterView/>
+      <div>
+        <RouterView/>
+      </div>
     </main>
   </div>
 </template>
