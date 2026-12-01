@@ -7,7 +7,7 @@ import { Post } from "../models/Post.ts";
 
 const PostsController = {
     async create(req: express.Request, res: express.Response)  {
-        console.log(req.body)
+        // #swagger.tags = ['Games']
         const requiredFields = ["PostTitle","PostDescription","ReleaseDate","ContentLink"]
         const missingFields = requiredFields.filter(field => !req.body[field]);
         if (missingFields.length > 0){
@@ -29,6 +29,7 @@ const PostsController = {
         .location(`${Utilities.getBaseURL(req)}/posts/${createdPost.id}`).send({"OK":"OK"}).status(201);
     },
     async getAll(req: express.Request, res: express.Response) {
+        // #swagger.tags = ['Games']
         const posts = await db.posts.findAll();
         console.log("getAll: "+posts)
         return res
@@ -41,16 +42,19 @@ const PostsController = {
         )
     },
     async getByID(req: express.Request, res: express.Response) {
-        
+        // #swagger.tags = ['Games']
         const post = await PostsController.getPost(req, res)
-        if (!post) {
+        if (!post || post === undefined || post === null) {
             console.log("no post")
-            return
+            return res.status(404).send({
+                error: `Post with this ID is not found. ${req.params.id}`
+            })
         }
         console.log("Post is found")
         return res.status(200).send(post);
     },
     async modifyById(req: express.Request, res: express.Response) {
+        // #swagger.tags = ['Games']
         if (!req.params.id) 
             {
                 console.log(req.params.id)
@@ -121,9 +125,11 @@ const PostsController = {
         .send(modifiedPost)
     },
     async deleteById(req: express.Request, res: express.Response) {
+        // #swagger.tags = ['Games']
         const postToBeDeleted = await PostsController.getPost(req, res)
         if (!postToBeDeleted) {
-            return;
+            res.status(404)
+            return undefined;
         }
         await postToBeDeleted.destroy();
         return res.status(204)
@@ -136,9 +142,7 @@ const PostsController = {
         const post = await db.posts.findByPk(postID);
         if (!post) {
             console.log("Post not found")
-            res.status(404).send({
-                error: `Post with this ID is not found. ${postID}`
-            })
+            res.status(404)
             return null;
         }
         return post
