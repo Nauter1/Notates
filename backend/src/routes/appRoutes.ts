@@ -7,7 +7,8 @@ import checkRequestBody from "../controllers/middleware/checkRequestBody.ts";
 import UserBadgesController from "../controllers/UserBadgesController.ts";
 import UserController from "../controllers/UserController.ts";
 import userPostsController from "../controllers/UserPostsController.ts";
-
+import authRoutes from "./authRoutes.ts"
+import jwtAuth from "../controllers/middleware/jwlAuth.ts";
 
 export default (app: express.Express): void => {
     //reaktsioonid
@@ -43,6 +44,18 @@ export default (app: express.Express): void => {
         .get(PostsController.getByID)
         .put(checkRequestBody, PostsController.modifyById)      // U pdate
 
+    app.route("/users")
+        .post(checkRequestBody, UserController.create)         // C reate
+        .get(UserController.getAll)          // R ead
+
+    app.route("/users/:id")
+        .delete(UserController.deleteById)   // D elete
+        .get(UserController.getById)
+        .put(checkRequestBody, UserController.modifyById)      // U pdate
+
+    
+
+
     app.route("/badges")
         .post(checkRequestBody, BadgesController.create)
         .get(BadgesController.getAll)
@@ -72,4 +85,8 @@ export default (app: express.Express): void => {
     .get(UserController.getById)
     .put(checkRequestBody, UserController.modifyById)
     .delete(UserController.deleteById)
+    app.use("/authentication", (req, res, next) => {
+        // #swagger.tags = ['Authentication']
+        next();
+    }, authRoutes);
 }

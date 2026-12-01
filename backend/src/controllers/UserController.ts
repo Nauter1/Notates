@@ -30,12 +30,24 @@ const UsersController = {
             PasswordHash: passwordHash
         });
 
-        return res.location(`${Utilities.getBaseURL(req)}/users/${result.id}`).sendStatus(201);
+        return res.location(`${Utilities.getBaseURL(req)}/users/${result.id}`).send({"OK":"OK"}).status(201);
 
     },
     async getAll(req: express.Request, res: express.Response) {
-        const users = await db.users.findAll();
-        console.log("getAll"+users)
+        if (!res.locals.userId){
+            console.log("RES LOCALS FAILED !!")
+            return res.status(403).send({error: "Access denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (!handler) {
+            return res.status(403).send({error:"Access denied"})
+        } 
+        let users;
+        if(handler?.AccountType === "admin") {
+            users = await db.users.findAll();
+        } else {
+            users = [handler]
+        }
         return res.status(200).send(users.map(
             ({id, UserName, AccountType, EmailAddress }) => {return {id, UserName, AccountType, EmailAddress}}
         ))
@@ -55,6 +67,8 @@ const UsersController = {
                 error: "Missing parameters, please review data",
                 missing: missingFields
             });
+        if (req.params.id !== res.locals.userId) {
+            return res.status(403).send({error:"Access denied"})
         }
 
         if (!req.params.id) {

@@ -26,7 +26,7 @@ const PostsController = {
         const createdPost = await db.posts.create(newPost);
 
         return res
-        .location(`${Utilities.getBaseURL(req)}/posts/${createdPost.id}`).sendStatus(201);
+        .location(`${Utilities.getBaseURL(req)}/posts/${createdPost.id}`).send({"OK":"OK"}).status(201);
     },
     async getAll(req: express.Request, res: express.Response) {
         // #swagger.tags = ['Games']
