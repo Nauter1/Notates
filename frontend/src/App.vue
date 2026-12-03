@@ -67,7 +67,7 @@ const { user, logout } = useAuth()
           <div v-if="user" class="navbar-nav">
               <span class="navbar-text mr-3">Hello, {{ user.UserName }}</span>
               <li class="nav-item">
-                <RouterLink class="btn" to="/logout">Logout</RouterLink>
+                <button class="btn" type="button" @click="logout">Log out</button>
               </li>
           </div>
           <div v-else class="navbar-nav">
