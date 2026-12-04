@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "concurrently \"cd backend && nodemon .\" \"cd frontend && npm run dev",
-    "devstart": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev"
+    "devstart": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev\""
   },
   "repository": {
     "type": "git",
