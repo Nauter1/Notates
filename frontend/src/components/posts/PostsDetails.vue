@@ -35,10 +35,10 @@ watch( () => props.postId, loadPost, {immediate: true})
         <p v-if="loading">Loading post info..</p>
         <p v-else-if="error">{{ error }}</p>
         <div v-else-if="post">
-            <h3>{{ post.PostTitle }}</h3>
-            <p>{{ post.ReleaseDate }}</p>
-            <p>{{ post.ContentLink }}</p>
-            <p>{{ post.PostDescription }}</p>
+            <h3 id="postTitleDetail">{{ post.PostTitle }}</h3>
+            <p >{{ post.ReleaseDate }}</p>
+            <p id="postContentDetail">{{ post.ContentLink }}</p>
+            <p id="postDescriptionDetail">{{ post.PostDescription }}</p>
         </div>
     </section>
 </template>

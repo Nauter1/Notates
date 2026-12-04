@@ -77,8 +77,8 @@
           <div class="card-body">
             <PostsDetails :key="`${selectedPostId}-${detailsVersion}`" :post-id="selectedPostId"/>
             <div class="d-flex justify-content-between mt-4">
-              <button class="btn btn-warning" @click="editing = true">Edit</button>
-              <button class="btn btn-danger" @click="deletePost">Delete</button>
+              <button id="EditPost" class="btn btn-warning" @click="editing = true">Edit</button>
+              <button id="DeletePost" class="btn btn-danger" @click="deletePost">Delete</button>
             </div>
           </div>
         </div>
