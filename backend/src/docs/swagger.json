@@ -375,49 +375,170 @@
       "summary": "Get a reaction",
       "description": "Get a reaction",
       "get": {
-        "summary": "Get a Game from the list",
+        "summary": "Get list of all reactions",
+        "description": "Returns the id and Content of every reaction and comment",
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReactionsListItem"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReactionsListItem"
+                  }
                 }
               }
             }
-          }
-        }
-      },
-      "delete": {
-        "summary": "Delete a specific reaction",
-        "responses": {
-          "200": {
-            "description": "Success"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Failed to retrieve reactions"
+                }
+              }
+            }
           }
         }
       }
     },
     "/reactions/reaction": {
       "post": {
+        "summary": "Create a reaction",
+        "description": "Creates a new reaction on a post. Content and PostId are required. Type is always set to 'reaction' on creation.",
         "requestBody": {
+          "description": "Reaction to create",
           "content": {
-            "application/json": {}
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReactionInput"
+              }
+            }
           },
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "Success"
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reaction"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - request body missing, or Content / PostId missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Missing parameters, please review data"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - the post being reacted to does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Post not found with id: 01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Failed to create reaction"
+                }
+              }
+            }
           }
         }
       }
     },
     "/reactions/comment": {
       "post": {
+        "summary": "Create a comment",
+        "description": "Creates a new comment on a post. Content and PostId are required. Type is always set to 'comment' on creation.",
+        "requestBody": {
+          "description": "Comment to create",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentInput"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
-          "200": {
-            "description": "Success"
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reaction"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - request body missing, or Content / PostId missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Missing parameters, please review data"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - the post being commented on does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Post not found with id: 01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Failed to create comment"
+                }
+              }
+            }
           }
         }
       }
@@ -426,14 +547,53 @@
       "summary": "Get a reaction",
       "description": "Get a reaction",
       "get": {
-        "summary": "Get a Game from the list",
+        "summary": "Get reaction by specific ID",
+        "description": "Get a detailed reaction or comment with a specific ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id of selected reaction",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReactionsListItem"
+                  "$ref": "#/components/schemas/Reaction"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Reaction not found with id: 01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Failed to retrieve reaction"
                 }
               }
             }
@@ -441,10 +601,49 @@
         }
       },
       "delete": {
-        "summary": "Delete a specific reaction",
+        "summary": "Delete reaction with specified ID",
+        "description": "Destroy a reaction or comment with specified id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id of selected reaction",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
-          "200": {
-            "description": "Success"
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Reaction with this id does not exist: 01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "Failed to delete reaction"
+                }
+              }
+            }
           }
         }
       }
@@ -592,8 +791,103 @@
       },
       "ReactionsListItem": {
         "title": "Reactions List Item",
-        "description": "{\n\"id\":\"jabadabaduu\",\n\"Content\":\"message\"\n\n}",
-        "type": "object"
+        "description": "Short reaction info returned by GET /reactions",
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string",
+            "example": "01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+          },
+          "Content": {
+            "type": "string",
+            "example": "message"
+          }
+        }
+      },
+      "Reaction": {
+        "title": "Reaction",
+        "description": "Full reaction or comment as stored in the database",
+        "type": "object",
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string",
+            "example": "01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+          },
+          "Type": {
+            "type": "string",
+            "enum": [
+              "reaction",
+              "comment"
+            ],
+            "example": "comment"
+          },
+          "Content": {
+            "type": "string",
+            "example": "Great track!"
+          },
+          "PostId": {
+            "format": "uuid",
+            "type": "string",
+            "example": "01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+          },
+          "UserId": {
+            "format": "uuid",
+            "type": "string",
+            "example": "01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-10-29T09:49:37.863Z"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-10-29T09:49:37.863Z"
+          }
+        }
+      },
+      "ReactionInput": {
+        "title": "Reaction Input",
+        "description": "Request body for creating a reaction. Type is not accepted, it is always set to 'reaction'.",
+        "required": [
+          "Content",
+          "PostId"
+        ],
+        "type": "object",
+        "properties": {
+          "Content": {
+            "type": "string",
+            "example": "fire"
+          },
+          "PostId": {
+            "format": "uuid",
+            "type": "string",
+            "example": "01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+          }
+        }
+      },
+      "CommentInput": {
+        "title": "Comment Input",
+        "description": "Request body for creating a comment. Type is not accepted, it is always set to 'comment'.",
+        "required": [
+          "Content",
+          "PostId"
+        ],
+        "type": "object",
+        "properties": {
+          "Content": {
+            "type": "string",
+            "example": "Great track!"
+          },
+          "PostId": {
+            "format": "uuid",
+            "type": "string",
+            "example": "01a18710-a6c5-73c8-b9bc-f07aeb27dcc4"
+          }
+        }
       },
       "Error": {
         "title": "Error",
