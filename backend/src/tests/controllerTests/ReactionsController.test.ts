@@ -79,7 +79,7 @@ describe("ReactionsController", () => {
 
         const res = {
             status: vi.fn().mockReturnThis(),
-            send: vi.fn().mockReturnThis()
+            send: vi.fn().mockReturnThis(),
             json: vi.fn().mockReturnThis()
         } as unknown as Response;
         mocks.findByPk.mockResolvedValue(reaction);
@@ -90,5 +90,52 @@ describe("ReactionsController", () => {
         expect(mocks.findByPk).toHaveBeenCalledExactlyOnceWith(reaction.ReactionID);
         expect(res.status).toHaveBeenCalledWith(200);
         expect(res.json).toHaveBeenCalledWith(reaction);
+    })
+
+    test("Return_CreatedGame_With201Status",async () => {
+        const id = "08dc7ede-ebff-4719-89c8-d314becd8bf8";
+        mocks.create.mockResolvedValue({ ReactionID: id });
+        const req = {
+            protocol:"http",
+            get: vi.fn(()=>"localhost:8080"),
+            body:{
+                Content: "nice song",
+                IsComment: true,
+            }
+        } as unknown as Request;
+        const res={
+            location: vi.fn().mockReturnThis(),
+            sendStatus: vi.fn().mockReturnThis()
+        } as unknown as Response
+
+        await _ReactionsController.createComment(req, res);
+
+        expect(mocks.create).toHaveBeenCalledOnce()
+        expect(res.location).toHaveBeenCalledWith(`http://localhost:8080/reactions/comment/${id}`);
+        expect(res.sendStatus).toHaveBeenCalledWith(201);
+    })
+    
+    test("Return_NoContentOnDelete_With204Status",async () =>{
+        const thisid = "08dc7ede-ebff-4719-89c8-d314becd8bf8";
+        const reaction={
+            ReactionID: thisid,
+            destroy: vi.fn().mockResolvedValue(undefined)
+        }
+        mocks.findByPk.mockResolvedValue(reaction);
+        const req={
+            params:{
+                id: thisid
+            }
+        } as unknown as Request;
+        const res={
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await _ReactionsController.deleteById(req,res);
+
+        expect(mocks.findByPk).toHaveBeenCalledWith(thisid);
+        expect(reaction.destroy).toHaveBeenCalledOnce();
+        expect(res.status).toHaveBeenCalledWith(204);
     })
 });
