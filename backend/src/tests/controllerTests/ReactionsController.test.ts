@@ -8,17 +8,17 @@ const mocks = vi.hoisted(() => ({
     create: vi.fn(),
 }));
 
-vi.mock("../../db.ts", () => ({
-    db: {
-        reactions: {
-            findAll: mocks.findAll,
-            findByPk: mocks.findByPk,
-            create: mocks.create,
-        }
+vi.mock("../../models/Reaction.ts", () => ({
+    Reaction: {
+        findAll: mocks.findAll,
+        findByPk: mocks.findByPk,
+        create: mocks.create,
     }
 }));
 
 import ReactionsController from "../../controllers/ReactionsController.ts";
+import _ReactionsController from "../../controllers/ReactionsController.ts"
+import type { Reaction } from "../../models/Reaction.ts";
 
 const makeRes = () => {
     const res = {
@@ -36,5 +36,59 @@ describe("ReactionsController", () => {
         vi.spyOn(console, "error").mockImplementation(() => {});
     });
     
+    test("Return_All_Reactions_With200Status", async () => {
+        //seame ülesse
+        mocks.findAll.mockResolvedValue(
+            [
+                {ReactionID:"08dc7ede-ebff-4719-89c8-d314becd8bf8",Content:"nice song",IsComment:true},
+                {ReactionID:"d2196cf4-8b07-46b8-9290-7cf8feeadeab",Content:"bad song",IsComment:true},
+                {ReactionID:"ba00cb1c-a888-408b-98ce-449c668aef34",Content:"🔥",IsComment:false}
+            ]
+        )
+        const req = {} as Request;
+        const res ={
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
 
+        await _ReactionsController.getAll(req, res);
+
+        expect(mocks.findAll).toHaveBeenCalledOnce();
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith(
+            [
+                {ReactionID:"08dc7ede-ebff-4719-89c8-d314becd8bf8",Content:"nice song",IsComment:true},
+                {ReactionID:"d2196cf4-8b07-46b8-9290-7cf8feeadeab",Content:"bad song",IsComment:true},
+                {ReactionID:"ba00cb1c-a888-408b-98ce-449c668aef34",Content:"🔥",IsComment:false}
+            ]
+        );
+    });
+
+    test("Return_OneReactionById_With200Status", async() => {
+        const reaction =
+        {
+            ReactionID: "08dc7ede-ebff-4719-89c8-d314becd8bf8",
+            Content: "nice song",
+            IsComment: true,
+        }
+        const req = {
+            params:{
+                id: reaction.ReactionID
+            }
+        } as unknown as Request;
+
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+            json: vi.fn().mockReturnThis()
+        } as unknown as Response;
+        mocks.findByPk.mockResolvedValue(reaction);
+
+        await _ReactionsController.getById(req, res);
+
+        console.log(res.statusCode)
+        expect(mocks.findByPk).toHaveBeenCalledExactlyOnceWith(reaction.ReactionID);
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.json).toHaveBeenCalledWith(reaction);
+    })
 });
