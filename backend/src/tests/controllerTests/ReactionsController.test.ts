@@ -140,7 +140,7 @@ describe("ReactionsController", () => {
     })
 
     //UNIQUE TESTS BEGIN
-
+//Järgmine test kontrollib, kas controller tagastab 400 juhul kui content on puudu
     test("Return_400StatusOnCreate_WhenContentIsMissing", async () => {
                 const id = "08dc7ede-ebff-4719-89c8-d314becd8bf8";
         mocks.create.mockResolvedValue({ ReactionID: id });
@@ -163,7 +163,7 @@ describe("ReactionsController", () => {
         expect(mocks.create).not.toHaveBeenCalled()
         expect(res.status).toHaveBeenCalledWith(400);
     })
-    
+    //Järgnev test kontrollib, kas controller tagastab 400 juhul, kui üritatakse saada reaktsiooni id järgi, andmata kaasa id
         test("Return_400StatusOnGetById_WhenIdIsMissing", async() => {
         const reaction =
         {
@@ -189,4 +189,27 @@ describe("ReactionsController", () => {
         console.log(res.statusCode)
         expect(res.status).toHaveBeenCalledWith(400);
     })
+//Järgmnev test kontrollb kas controller tagastab juhul, kui üritatakse kustutada reaktsiooni, andmata kaasa id
+    test("Return_400StatusOnDeleteById_WhenIdIsMissing", async() => {
+        const thisid = "08dc7ede-ebff-4719-89c8-d314becd8bf8";
+        const reaction={
+            ReactionID: thisid,
+            destroy: vi.fn().mockResolvedValue(undefined)
+        }
+        mocks.findByPk.mockResolvedValue(reaction);
+        const req={
+            params:{
+                id:""
+            }
+        } as unknown as Request;
+        const res={
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await _ReactionsController.deleteById(req,res);
+
+        expect(res.status).toHaveBeenCalledWith(400);
+    })
+    //UNIKAALSED TESTID END
 });
