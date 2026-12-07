@@ -163,4 +163,30 @@ describe("ReactionsController", () => {
         expect(mocks.create).not.toHaveBeenCalled()
         expect(res.status).toHaveBeenCalledWith(400);
     })
+    
+        test("Return_400StatusOnGetById_WhenIdIsMissing", async() => {
+        const reaction =
+        {
+            ReactionID: "08dc7ede-ebff-4719-89c8-d314becd8bf8",
+            Content: "nice song",
+            IsComment: true,
+        }
+        const req = {
+            params:{
+            id: ""
+            }
+        } as unknown as Request;
+
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis(),
+            json: vi.fn().mockReturnThis()
+        } as unknown as Response;
+        mocks.findByPk.mockResolvedValue(reaction);
+
+        await _ReactionsController.getById(req, res);
+
+        console.log(res.statusCode)
+        expect(res.status).toHaveBeenCalledWith(400);
+    })
 });
