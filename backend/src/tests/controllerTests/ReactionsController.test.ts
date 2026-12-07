@@ -138,4 +138,29 @@ describe("ReactionsController", () => {
         expect(reaction.destroy).toHaveBeenCalledOnce();
         expect(res.status).toHaveBeenCalledWith(204);
     })
+
+    //UNIQUE TESTS BEGIN
+
+    test("Return_400StatusOnCreate_WhenContentIsMissing", async () => {
+                const id = "08dc7ede-ebff-4719-89c8-d314becd8bf8";
+        mocks.create.mockResolvedValue({ ReactionID: id });
+        const req = {
+            protocol:"http",
+            get: vi.fn(()=>"localhost:8080"),
+            body:{
+                IsComment: true,
+            }
+        } as unknown as Request;
+        const res={
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis(), 
+            location: vi.fn().mockReturnThis(),
+            sendStatus: vi.fn().mockReturnThis()
+        } as unknown as Response
+
+        await _ReactionsController.createComment(req, res);
+
+        expect(mocks.create).not.toHaveBeenCalled()
+        expect(res.status).toHaveBeenCalledWith(400);
+    })
 });
