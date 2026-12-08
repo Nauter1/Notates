@@ -21,5 +21,41 @@ const NewsController = {
             ContentLink: req.body.ContentLink
         });
         return res.status(201).json(result);
+    },
+    async getByID(req: express.Request, res: express.Response) {
+        const newsID = req.params.id;
+
+        if (typeof newsID !== "string" || !newsID) {
+            return res.status(400).json({
+                error: "Invalid or missing newsID"
+            });
+        }
+
+        try {
+            const news = await News.findByPk(newsID);
+
+            if (!news) {
+                return res.status(404).json({
+                    error: `News not found with ID: ${newsID}`
+                });
+            }
+
+            return res.status(200).json(news);
+        } catch (err) {
+            console.error("Error retrieving news: ", err);
+
+            return res.status(500).json({
+                error: "Failed to retrieve news post!"
+            });
+        }
     }
-}
+};
+
+export default NewsController
+
+// GIVEN
+// News post has ID
+// WHEN
+// I search by ID (FindByID / getNews whatever name)
+// THEN
+// Return me post of corresponding ID
