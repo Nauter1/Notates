@@ -3,6 +3,7 @@ export interface UserSummary {
     id: string, // Kui andmebaas/Sequelize genereerib UUID ise
     UserName: string,
     EmailAddress: string,
+    AccountType: string,
 }
 
 export interface User extends UserSummary {

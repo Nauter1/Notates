@@ -63,7 +63,7 @@ const { user, logout } = useAuth()
           <li class="nav-item">
             <RouterLink class="btn" to="/users">Users</RouterLink>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" v-if="user && user.AccountType === 'admin'">
             <RouterLink class="btn" to="/reactions">Reactions</RouterLink>
           </li>
         </ul>
