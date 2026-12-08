@@ -16,25 +16,29 @@ export class News extends Model<InferAttributes<News>,InferCreationAttributes<Ne
     declare updatedAt: CreationOptional<Date>;
 }
 export default function initNewsModel(
-    sequelize: Sequelize,
-    dataTypes: typeof DataTypes
+    sequelize: Sequelize
 ) {
     News.init(
         {
             id: {
-                type: dataTypes.UUIDV4
+                type: DataTypes.UUID,
+                defaultValue: DataTypes.UUIDV4,
+                primaryKey: true,
             },
             NewsTitle: {
-                type: dataTypes.STRING
+                type: DataTypes.STRING,
+                allowNull: false,
             },
             NewsDescription: {
-                type: dataTypes.STRING
+                type: DataTypes.STRING,
+                allowNull: true,
             },
             UploadDate: {
-                type: dataTypes.DATE
+                type: DataTypes.DATE,
+                allowNull: false,
             },
             ContentLink: {
-                type: dataTypes.STRING,
+                type: DataTypes.STRING,
                 allowNull: false,
             },
             createdAt: DataTypes.DATE,
