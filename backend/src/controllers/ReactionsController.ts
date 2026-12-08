@@ -19,7 +19,7 @@ const ReactionsController = {
         try {
             const createdReaction = await Reaction.create({
                 ReactionID: uuidv7(),
-                PostID: "00000000-0000-7000-8000-000000000001",//DEFAULT TO BE REMOVED
+                PostID,
                 UserID: "00000000-0000-7000-8000-000000000002",//DEFAULT TO BE REMOVED
                 Content,
                 IsComment: true,

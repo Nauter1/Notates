@@ -12,6 +12,7 @@ const post = ref<Post | null>(null)
 const error = ref("")
 const loading = ref(false)
 const showCommentForm = ref(false)
+const comments = ref<any[]>([])
 
 async function loadPost(id: string){
     post.value = null
@@ -26,6 +27,12 @@ async function loadPost(id: string){
     } finally {
         loading.value = false
     }
+}
+
+async function loadComments(id: string){
+    const res = await fetch("http://localhost:8080/reactions")
+    const all = await res.json()
+    comments.value = all.filter((r: any) => r.IsComment && r.PostID === id)
 }
 
 watch( () => props.postId, loadPost, {immediate: true})
@@ -50,5 +57,12 @@ watch( () => props.postId, loadPost, {immediate: true})
             :postId="postId"
             @submitted="showCommentForm = false"
         />
+                <h3>Comments</h3>
+        <ul>
+            <li v-for="c in comments" :key="c.ReactionID">
+                <p>{{ c.Content }}</p>
+                <p>{{ c.UserID }} - {{ c.createdAt }}</p>
+            </li>
+        </ul>
     </section>
 </template>
