@@ -2,6 +2,7 @@
 import {ref,watch} from "vue"
 import {postsServices} from "../../services/postsServices"
 import type { Post } from "../../types/Posts"
+import CommentForm from "../reactions/CommentForm.vue"
 
 const props = defineProps<{
     postId: string
@@ -10,6 +11,7 @@ const props = defineProps<{
 const post = ref<Post | null>(null)
 const error = ref("")
 const loading = ref(false)
+const showCommentForm = ref(false)
 
 async function loadPost(id: string){
     post.value = null
@@ -41,7 +43,12 @@ watch( () => props.postId, loadPost, {immediate: true})
             <p>{{ post.PostDescription }}</p>
         </div>
         <div>
-            <button>Comment</button>
+            <button @click="showCommentForm = !showCommentForm">Comment</button>
         </div>
+        <CommentForm
+            v-if="showCommentForm"
+            :postId="postId"
+            @submitted="showCommentForm = false"
+        />
     </section>
 </template>
