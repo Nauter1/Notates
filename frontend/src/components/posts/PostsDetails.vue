@@ -40,5 +40,8 @@ watch( () => props.postId, loadPost, {immediate: true})
             <p><a :href="post.ContentLink" target="_blank">{{ post.ContentLink }}</a> </p>
             <p>{{ post.PostDescription }}</p>
         </div>
+        <div>
+            <button>Comment</button>
+        </div>
     </section>
 </template>
