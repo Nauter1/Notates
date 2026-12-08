@@ -10,6 +10,7 @@ import appRoutes from "./routes/appRoutes.ts";
 
 const port = process.env.PORT || 3000;
 const host = "localhost";
+const isLocal = !host || host === "localhost" ||host === "127.0.0.1"
 
 const app = express();
 
@@ -38,12 +39,17 @@ app.use((req,res,next) => {
     next();
 })
 
+const swaggerConfig = {
+    ...swaggerDoc,
+    host: isLocal ? `localhost:${port}` : host,
+    schemes: [isLocal ? "http" : "https"],
+}
 
 app.use("/docs/openapi.json", (req, res)=>{
     res.json(swaggerDoc)
 })
 
-app.use("/docs",swaggerUI.serve,swaggerUI.setup(swaggerDoc))
+app.use("/docs",swaggerUI.serve,swaggerUI.setup(swaggerConfig))
 appRoutes(app);
 //TODO: installi swaggerile vajalikud paketid
 app.listen(port, async () => {

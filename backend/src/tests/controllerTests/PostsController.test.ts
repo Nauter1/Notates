@@ -109,7 +109,8 @@ describe("PostsController", () => {
         } as unknown as Request
         const res = {
             location: vi.fn().mockReturnThis(),
-            sendStatus: vi.fn().mockReturnThis()
+            send: vi.fn().mockReturnThis(),
+            status: vi.fn().mockReturnThis(),
         } as unknown as Response
 
 
@@ -119,7 +120,7 @@ describe("PostsController", () => {
         //CHECKITY CHECK DIS SHIZ
         expect(mocks.create).toHaveBeenCalledOnce()
         expect(res.location).toHaveBeenCalledWith(`http://localhost:8080/posts/${id}`)
-        expect(res.sendStatus).toHaveBeenCalledWith(201)
+        expect(res.status).toHaveBeenCalledWith(201)
     })
 
 
@@ -230,7 +231,7 @@ describe("PostsController", () => {
             req.params.id
         );
         expect(res.status).toHaveBeenCalledWith(404);
-        expect(res.send).toHaveBeenCalledWith(undefined);
+        expect(res.send).toHaveBeenCalledWith({"error":"Post with this ID is not found. 01a18724-66dd-73d4-8c1c-8abbd5fa45f0"});
     })
     test("Return_CreatedPost_With400Status", async () =>{
         const id = "7bef1e04-e5a2-4671-bff4-51588445b176"

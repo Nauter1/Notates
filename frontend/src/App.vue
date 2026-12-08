@@ -55,7 +55,6 @@ const { user, logout } = useAuth()
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample02" aria-controls="navbarsExample02" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="navbarsExample02">
         <ul class="navbar-nav mr-auto">
           <li class="nav-item active">
@@ -64,30 +63,21 @@ const { user, logout } = useAuth()
           <li class="nav-item">
             <RouterLink class="btn" to="/users">Users</RouterLink>
           </li>
-
-          <div v-if="user">
-              <span>Hello, {{ user.UserName }}</span>
+        </ul>
+          <div v-if="user" class="navbar-nav">
+              <span class="navbar-text mr-3">Hello, {{ user.UserName }}</span>
               <li class="nav-item">
-                <RouterLink class="btn" to="/logout">Logout</RouterLink>
+                <button class="btn" type="button" @click="logout">Log out</button>
               </li>
           </div>
-          <div v-else>
-          <li class="nav-item">
-            <RouterLink class="btn" to="/login">Login</RouterLink>
-          </li>
-
-          <li class="nav-item">
-            <RouterLink class="btn" to="/register">Register a new user.</RouterLink>
-          </li>
+          <div v-else class="navbar-nav">
+            <RouterLink class="nav-link" to="/login">Login</RouterLink>
+            <RouterLink class="nav-link" to="/register"> Register</RouterLink>
           </div>
-        </ul>
-        <form class="form-inline my-2 my-md-0">
-          <input class="form-control" type="text" placeholder="Search">
-        </form>
       </div>
     </nav>
     </header>
-    <main>
+    <main  class="container py-4">
       <div>
         <RouterView/>
       </div>

@@ -52,25 +52,54 @@
 <template>
   <main>
   <br/>
-  <button id="CreatePost" @click="createPost">Add Post</button>
-  <p v-if="error">{{ error }}</p>
-  <p>
-    <PostsList :key="listVersion" @select="selectPost" />
-    <section v-if="selectedPostId && !editing">
-      <PostsDetails :key="`${selectedPostId}-${detailsVersion}`" :post-id="selectedPostId"/>
-      <button @click="editing = true">Edit</button>
-      <button @click="deletePost">Delete</button>
-    </section>
-    <section v-if="editing">
-      <button @click="editing = false">Cancel Edit</button>
-      <PostForm 
-      :post-id="selectedPostId"
-      @saved="PostSaved"/>
-    </section>
-  </p>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div class="row mb-4">
+    <div class="col-md-10 mx-auto d-flex justify-content-end">
+      <button id="CreatePost" @click="createPost">Add Post</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-10 mx-auto">
+      <p v-if="error">{{ error }}</p>
+    </div>
+  </div>
+  <div>
+    <div class="col-md-10 col-lg-8">
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-dark text-white">Posts</div>
+          <div class="card-body">
+            <PostsList :key="listVersion" @select="selectPost" />
+          </div>
+        </div>
+    </div>
+    <div v-if="selectedPostId && !editing" class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <PostsDetails :key="`${selectedPostId}-${detailsVersion}`" :post-id="selectedPostId"/>
+            <div class="d-flex justify-content-between mt-4">
+              <button class="btn btn-warning" @click="editing = true">Edit</button>
+              <button class="btn btn-danger" @click="deletePost">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div v-if="editing" class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="card shadow-sm">
+          <div class="card-header bg-dark text-white">Edit Post</div>
+          <div class="card-body">
+            <PostForm
+              :post-id="selectedPostId"
+              @saved="PostSaved"
+            />
+            <div class="d-flex justify-content-start mt-3">
+              <button class="btn btn-secondary" @click="editing = false">Cancel Edit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   </main>
 </template>

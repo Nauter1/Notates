@@ -57,11 +57,19 @@ describe("UserController", () => {
             }
          ])
 
+         mocks.findByPk.mockResolvedValue({
+            id: "01a18753-a318-778f-bd34-ecd0b2f0924d",
+            UserName: "admin",
+            AccountType: "admin",
+            EmailAddress: "admin@test.com"
+         })
+
         const req = {} as Request;
 
         const res = {
             status: vi.fn().mockReturnThis(),
-            send: vi.fn().mockReturnThis()
+            send: vi.fn().mockReturnThis(),
+            locals: {userId: "01a18753-a318-778f-bd34-ecd0b2f0924d", AccountType: "admin" }
         } as unknown as Response;
 
         await _UserController.getAll(req, res);
@@ -100,7 +108,8 @@ describe("UserController", () => {
 
         const res = {
             status: vi.fn().mockReturnThis(),
-            send: vi.fn().mockReturnThis()
+            send: vi.fn().mockReturnThis(),
+           
         } as unknown as Response;
 
         mocks.findByPk.mockResolvedValue(user);
@@ -128,7 +137,8 @@ describe("UserController", () => {
         } as unknown as Request;
         const res = {
             location: vi.fn().mockReturnThis(),
-            sendStatus: vi.fn().mockReturnThis()
+            send: vi.fn().mockReturnThis(),
+            status: vi.fn().mockReturnThis()
         } as unknown as Response
 
 
@@ -138,7 +148,7 @@ describe("UserController", () => {
         //CHECKITY CHECK DIS SHIZ
         expect(mocks.create).toHaveBeenCalledOnce()
         expect(res.location).toHaveBeenCalledWith(`http://localhost:8080/users/${id}`)
-        expect(res.sendStatus).toHaveBeenCalledWith(201)
+        expect(res.status).toHaveBeenCalledWith(201)
     })
 
     /*test("ReturnModifiedUserById_With201Status", async()=>{
