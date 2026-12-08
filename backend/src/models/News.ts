@@ -1,22 +1,50 @@
-import { Sequelize, DataTypes } from "sequelize";
+import { DataTypes, Model } from "sequelize";
+import type { InferAttributes, InferCreationAttributes, CreationOptional, Sequelize } from "sequelize";
 
-export default function News(
+export class News extends Model<InferAttributes<News>,InferCreationAttributes<News>> {
+    //musthave 
+    declare NewsTitle: string;
+    declare NewsDescription: string;
+    declare UploadDate: Date;
+    declare ContentLink: string;
+
+    //canhave
+    declare id: CreationOptional<string>
+
+    //dbhave
+    declare createdAt: CreationOptional<Date>;
+    declare updatedAt: CreationOptional<Date>;
+}
+export default function initNewsModel(
     sequelize: Sequelize,
     dataTypes: typeof DataTypes
 ) {
-    const News = sequelize.define(
-        "News", {
+    News.init(
+        {
             id: {
                 type: dataTypes.UUIDV4
             },
-            title: {
+            NewsTitle: {
                 type: dataTypes.STRING
             },
-            content: {
+            NewsDescription: {
                 type: dataTypes.STRING
             },
-            // LIST FOR REACTIONS
+            UploadDate: {
+                type: dataTypes.DATE
+            },
+            ContentLink: {
+                type: dataTypes.STRING,
+                allowNull: false,
+            },
+            createdAt: DataTypes.DATE,
+            updatedAt: DataTypes.DATE,
+        },
+        {
+            sequelize,
+            modelName: "News"
         }
     )
+    return News;
 }
 
