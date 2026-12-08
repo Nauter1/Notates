@@ -35,7 +35,15 @@ async function loadComments(id: string){
     comments.value = all.filter((r: any) => r.IsComment && r.PostID === id)
 }
 
-watch( () => props.postId, loadPost, {immediate: true})
+function onSubmitted(){
+    showCommentForm.value = false
+    loadComments(props.postId)
+}
+
+watch(() => props.postId, (id) => {
+    loadPost(id)
+    loadComments(id)
+}, {immediate: true})
 </script>
 
 <template>
@@ -55,9 +63,9 @@ watch( () => props.postId, loadPost, {immediate: true})
         <CommentForm
             v-if="showCommentForm"
             :postId="postId"
-            @submitted="showCommentForm = false"
+            @submitted="onSubmitted"
         />
-                <h3>Comments</h3>
+        <h3>Comments</h3>
         <ul>
             <li v-for="c in comments" :key="c.ReactionID">
                 <p>{{ c.Content }}</p>
