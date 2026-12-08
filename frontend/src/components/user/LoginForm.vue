@@ -44,7 +44,7 @@ const handleLogin = async () => {
 
             <p v-if="error">{{ error }}</p><br/><br/>
 
-            <button type="submit" :disabled="saving">{{ saving ? "Logging in, please hold" : "Log in" }}</button><br/><br/>
+            <button class="btn btn-primary" type="submit" :disabled="saving">{{ saving ? "Logging in, please hold" : "Log in" }}</button><br/><br/>
         </form><br/><br/>
     </section>
 </template>

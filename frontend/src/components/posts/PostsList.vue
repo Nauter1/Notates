@@ -32,13 +32,13 @@ onMounted(loadPosts)
 <template>
     <section>
         <h2>Posts</h2>
-        <button @click="loadPosts">Refresh</button>
+        <button class="btn btn-primary" @click="loadPosts">Refresh</button>
         <p v-if="loading">Loading posts...</p>
         <p v-else-if="error">{{error}}</p>
         <p v-else-if="posts.length === 0">No posts found</p>
-        <ul v-else>
-            <li v-for="post in posts" :key="post.id">
-                <button @click="emit('select', post.id)">{{ post.PostTitle }}</button> ( {{ post.id }})
+        <ul class="list-group" v-else>
+            <li class="list-group-item" v-for="post in posts" :key="post.id">
+                <button class="btn btn-dark" @click="emit('select', post.id)">{{ post.PostTitle }}</button><br/>
             </li>
         </ul>
     </section>

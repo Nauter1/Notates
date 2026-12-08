@@ -109,7 +109,7 @@ watch( () => props.postId, loadPost, {immediate: true})
             <input id="ContentLink" v-model="form.ContentLink" required/><br/>
 
             <p v-if="error">{{  error }}</p>
-            <button id="savePost" type="submit" :disabled="saving">
+            <button class="btn btn-success" id="savePost" type="submit" :disabled="saving">
                 {{  saving ? "Saving post.." : "Save Post" }}
             </button>
         </form>

@@ -37,7 +37,7 @@ watch( () => props.postId, loadPost, {immediate: true})
         <div v-else-if="post">
             <h3>{{ post.PostTitle }}</h3>
             <p>{{ post.ReleaseDate }}</p>
-            <p>{{ post.ContentLink }}</p>
+            <p><a :href="post.ContentLink" target="_blank">{{ post.ContentLink }}</a> </p>
             <p>{{ post.PostDescription }}</p>
         </div>
     </section>

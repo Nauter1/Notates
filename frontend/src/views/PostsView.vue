@@ -54,7 +54,7 @@
   <br/>
   <div class="row mb-4">
     <div class="col-md-10 mx-auto d-flex justify-content-end">
-      <button id="CreatePost" @click="createPost">Add Post</button>
+      <button class="btn btn-success" id="CreatePost" @click="createPost">Add Post</button>
     </div>
   </div>
   <div class="row">

@@ -71,7 +71,7 @@ async function register(){
             <input id="PasswordConfirmation" v-model="form.PasswordConfirmation" required/><br/><br/>
             <p v-if="error">{{ error }}</p><br/><br/>
 
-            <button type="submit" :disabled="saving">
+            <button class="btn btn-primary" type="submit" :disabled="saving">
                 {{  saving ? "Registering User.." : "Register User" }}
             </button>
         </form>

@@ -35,14 +35,14 @@ onMounted(loadUsers)
 <template>
     <section>
         <h2>List of users</h2>
-        <button @click="loadUsers">Refresh list</button>
+        <button class="btn btn-primary" @click="loadUsers">Refresh list</button>
 
         <p v-if="loading">Loading users...</p>
         <p v-else-if="error">{{ error }}</p>
         <p v-else-if="users.length === 0">No users found</p>
-        <ul v-else>
-            <li v-for="user in users" :key="user.id">
-                <button @click="emit('select',user.id)">{{ user.UserName }}</button>
+        <ul class="list-group" v-else>
+            <li class="list-group-item" v-for="user in users" :key="user.id">
+                <button class="btn btn-dark" @click="emit('select',user.id)">{{ user.UserName }}</button>
             </li>
         </ul>
     </section>
