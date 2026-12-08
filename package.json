@@ -24,6 +24,7 @@
   ],
   "homepage": "https://github.com/Nauter1/Notates#readme",
   "dependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.0.7",
+    "mysql2": "^3.26.1"
   }
 }
