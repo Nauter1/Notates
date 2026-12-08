@@ -48,6 +48,42 @@ const NewsController = {
                 error: "Failed to retrieve news post!"
             });
         }
+    },
+    async modifyById(req: express.Request, res: express.Response){
+        const newsID = req.params.id;
+        if (typeof newsID !== "string" || !newsID) {
+            return res.status(400).json({
+                error: "Invalid or missing newsID"
+            });
+        }
+        if (!req.body.NewsTitle || !req.body.NewsDescription) {
+            return res.status(400).json({
+                error: "Missing parameters, please review supplied News data"
+            });
+        }
+
+        try {
+            const news = await db.news.findByPk(newsID);
+
+            if (!news) {
+                return res.status(404).json({
+                    error: `News not found with id ${newsID}`
+                });
+            }
+
+            await news.update({
+                NewsTitle: req.body.NewsTitle,
+                NewsDescription: req.body.NewsDescription
+            });
+
+            return res.status(200).json(news);
+        } catch (err) {
+            console.error("Error updating news post:", err);
+
+            return res.status(500).json({
+                error: "Failed to update news post."
+            })
+        }
     }
 };
 
@@ -56,6 +92,6 @@ export default NewsController
 // GIVEN
 // News post has ID
 // WHEN
-// I search by ID (FindByID / getNews whatever name)
+// I POST edits to the news post
 // THEN
-// Return me post of corresponding ID
+// Update news post by ID
