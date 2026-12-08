@@ -63,6 +63,9 @@ const { user, logout } = useAuth()
           <li class="nav-item">
             <RouterLink class="btn" to="/users">Users</RouterLink>
           </li>
+          <li class="nav-item">
+            <RouterLink class="btn" to="/reactions">Reactions</RouterLink>
+          </li>
         </ul>
           <div v-if="user" class="navbar-nav">
               <span class="navbar-text mr-3">Hello, {{ user.UserName }}</span>
