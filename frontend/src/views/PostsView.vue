@@ -14,6 +14,8 @@
 
 
     const selectedPostId = ref<string | null>(null)
+    import { useAuth } from "@/composables/useAuth.ts"
+    const { user, logout } = useAuth()
 
     function selectPost(id: string){
       selectedPostId.value = id
@@ -76,7 +78,7 @@
         <div class="card shadow-sm">
           <div class="card-body">
             <PostsDetails :key="`${selectedPostId}-${detailsVersion}`" :post-id="selectedPostId"/>
-            <div class="d-flex justify-content-between mt-4">
+            <div v-if="user" class="d-flex justify-content-between mt-4">
               <button class="btn btn-warning" @click="editing = true">Edit</button>
               <button class="btn btn-danger" @click="deletePost">Delete</button>
             </div>
