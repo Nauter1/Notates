@@ -18,8 +18,8 @@ Klooni repositoorium<br/>
 Ava kaust VS Code-iga või muu IDE-ga<br/>
 Ava terminal (cmd) ja mine backend kausta: cd backend<br/> (Tee sama frontendi ja root kaustas)
 installi Node-i paketid: npm install<br/>
-Tee kindlaks et .env on olemas (backend kaustas) ja info on täidetud kohaliku või zone.ee mariadb jaoks.<br/>
-Käivita arendus: npm run devstart<br/><br/>
+Tee kindlaks et .env on olemas (backend ja frontend kaustas) ja info on täidetud kohaliku või zone.ee mariadb jaoks.<br/>
+Käivita arendus juurkaustas: npm run devstart<br/><br/>
 
 NÄIDIS POST KÄSUD<br/>
 http://localhost:8080/posts<br/>
