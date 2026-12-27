@@ -106,6 +106,19 @@ const NewsController = {
     
         return res.status(204).send();
     },
+    async getAll(req: express.Request, res: express.Response) {
+        try {
+            const news = await db.news.findAll({
+                attributes: ["id", "Title"]
+            });
+            return res.status(200).json(news);
+        } catch (err) {
+            console.error("Error retrieving news:", err);
+            return res.status(500).json({
+                error: "Failed to retrieve news"
+            });
+        }
+    },
 };
 
 export default NewsController
