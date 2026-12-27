@@ -84,14 +84,28 @@ const NewsController = {
                 error: "Failed to update news post."
             })
         }
-    }
+    },
+    async deleteById(req: express.Request, res: express.Response) {
+        const newsID = req.params.id as string;
+    
+        if (!newsID) {
+            return res.status(400).send({
+                error: "No badge id supplied"
+            });
+        }
+    
+        const newsToBeDeleted = await db.news.findByPk(newsID);
+    
+        if (!newsToBeDeleted) {
+            return res.status(404).send({
+                error: `News post with this id does not exist: ${newsID}`
+            });
+        }
+    
+        await newsToBeDeleted.destroy();
+    
+        return res.status(204).send();
+    },
 };
 
 export default NewsController
-
-// GIVEN
-// News post has ID
-// WHEN
-// I POST edits to the news post
-// THEN
-// Update news post by ID
