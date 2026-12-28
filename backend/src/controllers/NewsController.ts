@@ -110,7 +110,7 @@ const NewsController = {
     async getAll(req: express.Request, res: express.Response) {
         try {
             const news = await db.news.findAll({
-                attributes: ["id", "Title"]
+                attributes: ["id", "newsTitle"]
             });
             return res.status(200).json(news);
         } catch (err) {
