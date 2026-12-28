@@ -10,6 +10,7 @@ import userPostsController from "../controllers/UserPostsController.ts";
 import NewsController from "../controllers/NewsController.ts";
 import authRoutes from "./authRoutes.ts"
 import jwtAuth from "../controllers/middleware/jwlAuth.ts";
+import UserNewsController from "../controllers/UserNewsController.ts"
 
 export default (app: express.Express): void => {
     //reaktsioonid
@@ -77,8 +78,9 @@ export default (app: express.Express): void => {
         .get(checkRequestBody, NewsController.getAll)
 
     app.route("/users/:userId/news")
-        .post(checkRequestBody, ) //bro do i really need usernewscontroller?
-
+        .post(checkRequestBody, UserNewsController.create ) //bro do i really need usernewscontroller?
+        .get(UserNewsController.getByUserId);
+        
     // userPosts
 
     //app.route("/userposts").get(userPostsController.getAll).post(userPostsController.create)

@@ -6,7 +6,7 @@ import type { Json } from "sequelize/lib/utils";
 export class UserNews extends Model<InferAttributes<UserNews>,
 InferCreationAttributes<UserNews>> {
     //musthave
-    declare NewsId: Json
+    declare NewsId: string
     declare UserId: string
 
     //canhave
