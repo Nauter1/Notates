@@ -1,3 +1,17 @@
+import * as express from "express";
+import { db } from "../db.ts"
+import Utilities from "./Utilities.ts";
+import { v7 as uuidv7 } from "uuid";
+import { error } from "node:console";
+import * as UUID from "node:crypto";
+import { DATE } from "sequelize";  // imported fresh from user posts controller xdxdxdxdxdxddxdxdx
+
+const UserNewsController = {
+    //hmm
+}
+
+
+
 // saudh8sdhfuisdhuazhaufhosufhfuzsifhsefiezs
 // async getByUserId(req: express.Request, res: express.Response) {
 //         const userID = req.params.userId;
