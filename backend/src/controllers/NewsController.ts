@@ -4,6 +4,7 @@ import Utilities from "./Utilities.ts";
 import { v7 as uuidv7 } from "uuid";
 import { News } from "../models/News.ts"
 import { error } from "node:console";
+import { User } from "../models/User.ts"
 
 const NewsController = {
     async create(req: express.Request, res: express.Response) {
