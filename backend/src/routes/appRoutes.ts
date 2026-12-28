@@ -7,6 +7,7 @@ import checkRequestBody from "../controllers/middleware/checkRequestBody.ts";
 import UserBadgesController from "../controllers/UserBadgesController.ts";
 import UserController from "../controllers/UserController.ts";
 import userPostsController from "../controllers/UserPostsController.ts";
+import NewsController from "../controllers/NewsController.ts";
 import authRoutes from "./authRoutes.ts"
 import jwtAuth from "../controllers/middleware/jwlAuth.ts";
 
@@ -71,8 +72,12 @@ export default (app: express.Express): void => {
     app.route("/users/:userId/badges/:badgeId")
         .delete(UserBadgesController.deleteByUserAndBadge);
     
+    app.route("/news")
+        .post(checkRequestBody, NewsController.create)
+        .get(checkRequestBody, NewsController.getAll)
+
     app.route("/users/:userId/news")
-    
+        .post(checkRequestBody, ) //bro do i really need usernewscontroller?
 
     // userPosts
 
