@@ -8,6 +8,7 @@ import ReactionModel from "./models/Reaction.ts";   // path fixed
 import BadgesModel from "./models/Badges.ts";       // path fixed
 import UserBadgesModel from "./models/UserBadges.ts"
 import NewsModel from "./models/News.ts"
+import UserNewsModel from "./models/UserNews.ts";
 
 //sequelizei andmebaasi ühendusandmed
 const sequelize = new Sequelize(
@@ -46,6 +47,7 @@ const _Badges = BadgesModel(sequelize);
 const _Reaction = ReactionModel(sequelize);         // THIS WAS MISSING
 const _UserBadges = UserBadgesModel(sequelize);
 const _News = NewsModel(sequelize);
+const _UserNews = UserNewsModel(sequelize);
 
 //andmebaasi instants ja seostused
 _User.hasMany(_UserPosts, { foreignKey: "UserId" });
@@ -67,6 +69,7 @@ const db = {
     reactions: _Reaction,                           // added
     userBadges: _UserBadges,
     news: _News,
+    userNews: _UserNews,
 };
 
 //sünkroonmeetod
