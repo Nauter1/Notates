@@ -70,6 +70,9 @@ export default (app: express.Express): void => {
         .post(checkRequestBody, UserBadgesController.create);
     app.route("/users/:userId/badges/:badgeId")
         .delete(UserBadgesController.deleteByUserAndBadge);
+    
+    app.route("/users/:userId/news")
+    
 
     // userPosts
 
