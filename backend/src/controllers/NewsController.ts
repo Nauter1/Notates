@@ -119,6 +119,20 @@ const NewsController = {
             });
         }
     },
+    async getByUserId(req: express.Request, res: express.Response) {
+        const userID = req.params.userId;
+        if (typeof userID !== "string" || !userID) {
+            return res.status(400).json({
+                error: "Invalid or missing userID"
+            });
+        }
+
+        try {
+            const news = await db.news.findAll({
+                where: { UserID: userID }
+            })
+        }
+    }
 };
 
 export default NewsController
