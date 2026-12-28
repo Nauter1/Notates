@@ -131,6 +131,8 @@ const NewsController = {
             const news = await db.news.findAll({
                 where: { UserID: userID }
             })
+        } catch {
+            //deez nuts
         }
     }
 };
