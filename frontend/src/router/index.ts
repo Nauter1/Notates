@@ -5,6 +5,7 @@ import UsersView from "../views/UsersView.vue"
 import LoginView from "../views/LoginView.vue"
 import ReactionsView from "../views/ReactionsView.vue"
 import { createRouter, createWebHistory} from "vue-router"
+import ProfileView from "../views/ProfileView.vue"
 
 const router = createRouter({
   history: createWebHistory(),
@@ -39,6 +40,11 @@ const router = createRouter({
         path: "/reactions",
         name: "reactions",
         component: ReactionsView
+      },
+      {
+        path: "/profile",
+        name: "profile",
+        component: ProfileView
       }
   ]
 })
