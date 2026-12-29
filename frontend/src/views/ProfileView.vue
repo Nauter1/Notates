@@ -7,7 +7,7 @@ import type { User } from "@/types/User"
 const { user } = useAuth()
 
 const profile = ref<User | null>(null)
-const myPosts = ref([])          // used in step 6
+const myPosts = ref([])          // used in step 6 - aka kui ma lingin reaktsioonid (voibolla) ja postitused profiilidega, et see oleks nagu toeline foorum / social media xd
 const error = ref("")
 const loading = ref(false)
 
@@ -41,6 +41,7 @@ onMounted(async () => {
         <div class="card-header bg-dark text-white">{{ profile.UserName }}'s profile</div>
         <div class="card-body">
           <p><strong>Member since:</strong> {{ profile.SignupDate }}</p>
+          <p><strong>Bio:</strong> {{ profile.Bio || "No bio yet." }}</p>
         </div>
       </div>
     </div>
