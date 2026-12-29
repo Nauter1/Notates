@@ -18,8 +18,8 @@ onMounted(async () => {
   try {
     profile.value = await usersServices.getById(user.value.id)
   } catch (err) {
-    error.value = "Could not load profile"
-    console.error(err)
+    error.value = "Could not load profile" // mingi error siis show this ja error konsooli ye
+    console.error(err + "vaata siia sellepärast profiil ei rööta!!! alert alert alert!!!!!!")
   } finally {
     loading.value = false
   }
