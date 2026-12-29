@@ -79,7 +79,7 @@ const AuthenticationsController = {
         return res.status(200).send({
             message: "Login Successful.",
             user: {
-                userId: user.id,
+                id: user.id,
                 UserName: user.UserName,
                 EmailAddress: user.EmailAddress,
                 AccountType: user.AccountType
