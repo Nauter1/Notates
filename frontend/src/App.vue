@@ -68,7 +68,7 @@ const { user, logout } = useAuth()
           </li>
         </ul>
           <div v-if="user" class="navbar-nav">
-              <span class="navbar-text mr-3">Hello, {{ user.UserName }}</span>
+              <button class="navbar-text mr-3">Hello, {{ user.UserName }}</button>
               <li class="nav-item">
                 <button class="btn" type="button" @click="logout">Log out</button>
               </li>
