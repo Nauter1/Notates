@@ -108,7 +108,11 @@ const UserBadgesController = {
         }
     },
     async getByUserId(req: Request, res: Response) {
-        
+        const userId = req.params.userId;
+
+        if (typeof userId !== "string" || !isUuid (userId)) {
+            return res.status(400).json({ error: "userId must be a valid UUID!" });
+        }
     }
 };
 
