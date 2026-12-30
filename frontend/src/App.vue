@@ -4,12 +4,14 @@ import badgesList from './components/BadgesList.vue';
 import badgesDetails from './components/BadgesDetails.vue'
 import badgeForm from './components/BadgeForm.vue'
 import { badgesServices } from "./services/badgesServices.ts";
+import { useRouter } from "vue-router"
 
 const selectedBadgeId = ref<string | null>(null)
 const editing = ref(false)
 const listVersion = ref(0)
 const detailsVersion = ref(0)
 const error = ref("")
+const router = useRouter()
 
 function selectBadge(id: string){
   selectedBadgeId.value = id
@@ -68,7 +70,7 @@ const { user, logout } = useAuth()
           </li>
         </ul>
           <div v-if="user" class="navbar-nav">
-              <span class="navbar-text mr-3">Hello, {{ user.UserName }}</span>
+              <button class="navbar-text mr-3" @click="router.push('/profile')">Hello, {{ user.UserName }}</button> <!--tehtud buttoniks, et viia sind profiilile.-->
               <li class="nav-item">
                 <button class="btn" type="button" @click="logout">Log out</button>
               </li>

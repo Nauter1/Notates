@@ -15,6 +15,7 @@ export interface User extends UserSummary {
     ReviewListID: string | null,
     ProfileID: string | null,
     CredentialID: string | null,
+    Bio: string | null,
 }
 
 export interface UserRegister {
