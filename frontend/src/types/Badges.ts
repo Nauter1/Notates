@@ -29,3 +29,6 @@ export interface BadgeInput {
     createdAt: Date,
     updatedAt: Date,
 }
+export interface UserBadge {
+    
+}

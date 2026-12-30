@@ -17,7 +17,9 @@ const mocks = vi.hoisted(()=>({
     findByPk: vi.fn(),
     create: vi.fn(),
     update: vi.fn(),
-    destroy: vi.fn()
+    destroy: vi.fn(),
+    findOrCreate: vi.fn(),
+    awardBadge: vi.fn()
 }))
 
 vi.mock("../../db.ts", () => ({
@@ -28,6 +30,12 @@ vi.mock("../../db.ts", () => ({
             create: mocks.create,
             update: mocks.update,
             destroy: mocks.destroy
+        },
+        badges: {
+            findOrCreate: mocks.findOrCreate
+        },
+        userBadges: {
+            create: mocks.awardBadge
         }
     }
 }));
@@ -124,6 +132,9 @@ describe("UserController", () => {
     test("Return_CreatedUser_With201Status", async () =>{
         const id = "7bef1e04-e5a2-4671-bff4-51588445b176"
         mocks.create.mockResolvedValue({ id: id})
+
+        mocks.findOrCreate.mockResolvedValue([{ id: "badge-uuid" }, true])
+        mocks.awardBadge.mockResolvedValue({})
         const req = {
             protocol: "http",
             get: vi.fn(() => "localhost:8080"),
@@ -149,6 +160,10 @@ describe("UserController", () => {
         expect(mocks.create).toHaveBeenCalledOnce()
         expect(res.location).toHaveBeenCalledWith(`http://localhost:8080/users/${id}`)
         expect(res.status).toHaveBeenCalledWith(201)
+
+        //dualify add
+        expect(mocks.findOrCreate).toHaveBeenCalledOnce()
+        expect(mocks.awardBadge).toHaveBeenCalledOnce()
     })
 
     /*test("ReturnModifiedUserById_With201Status", async()=>{
