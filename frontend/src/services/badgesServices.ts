@@ -1,4 +1,5 @@
-import type { Badge, BadgeSummary, BadgeInput } from "../types/Badges"
+import type { Badge, BadgeSummary, BadgeInput, UserBadge } from "../types/Badges"
+import { apiFetch } from "@/api/client"
 const API_URL = import.meta.env.VITE_BACKEND_URL
 
 async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
@@ -46,5 +47,8 @@ export const badgesServices = {
         return request<void>(`/badges/${id}`, {
             method: "DELETE",
         })
+    },
+    getByUser(userId: string): Promise<UserBadge[]> {
+        return apiFetch<UserBadge[]>(`/users/${userId}/badges`)
     },
 }

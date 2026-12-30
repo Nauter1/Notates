@@ -29,7 +29,27 @@ const UsersController = {
             AccountType: "unverified",
             PasswordHash: passwordHash
         });
+        const joinBadgeTitle = "You joined Notates!"
 
+        const [joinBadge] = await db.badges.findOrCreate({
+            where: { Title: joinBadgeTitle},
+            defaults: {
+                id: uuidv7(),
+                Title: joinBadgeTitle,
+                Description: "Awarded to everyone who joins Notates.",
+                DateObtained: new Date(),
+                JoinDate: new Date(),
+                isAdmin: false,
+                isPlusMember: false,
+                isVerifiedArtist: false,
+                postCount: 0,
+                reactionCount: 0
+            }
+        });
+        await db.userBadges.create({
+            UserId: result.id,
+            BadgeId: joinBadge.id
+        })
         return res.location(`${Utilities.getBaseURL(req)}/users/${result.id}`).send({"OK":"OK"}).status(201);
 
     },
