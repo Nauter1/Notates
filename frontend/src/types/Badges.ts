@@ -30,5 +30,8 @@ export interface BadgeInput {
     updatedAt: Date,
 }
 export interface UserBadge {
-    
+    id: string,
+    Title: string,
+    Description: string | null,
+    DateObtained: string
 }
