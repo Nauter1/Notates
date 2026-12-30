@@ -149,6 +149,24 @@ const UsersController = {
         })
         return res.location(`${Utilities.getBaseURL(req)}/users/${userToBeModified}`).status(201).send(modifiedUser)
     },
+    async updateBio(req: express.Request, res: express.Response) {
+        if (typeof req.body.Bio !== "string") {
+            return res.status(400).send({ error: "Bio must be a string" });
+        }
+        const userId = req.params.id
+        if (typeof userId !== "string") {
+            return res.status(400).send({ error: "No user id supplied" });
+        }
+        if (userId !== res.locals.userId) {
+            return res.status(403).send({ error: "Access denied" });
+        }
+        const user = await db.users.findByPk(userId);
+        if (!user) {
+            return res.status(404).send({ error: "User not found" });
+        }
+        await db.users.update({ Bio: req.body.Bio }, { where: { id: userId } });
+        return res.status(200).send({ id: userId, Bio: req.body.Bio });
+    },
     async deleteById(req: express.Request, res: express.Response) {
         const userToBeDeleted = await UsersController.getUser(req, res)
         if (!userToBeDeleted) {
