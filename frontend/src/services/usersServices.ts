@@ -19,5 +19,12 @@ export const usersServices = {
             },
             body: JSON.stringify(user)
         })
+    },
+    updateBio(id: string, bio: string): Promise<void> {
+        return apiFetch<void>(`/users/${id}/bio`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ Bio: bio })
+        })
     }
 }

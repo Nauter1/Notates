@@ -55,6 +55,9 @@ export default (app: express.Express): void => {
         .get(jwtAuth,UserController.getById)
         .put(jwtAuth,checkRequestBody, UserController.modifyById)      // U pdate
 
+    app.route("/users/:id/bio")
+        .put(jwtAuth, checkRequestBody, UserController.updateBio)
+
     
 
 
