@@ -14,6 +14,11 @@ const error = ref("")
 const loading = ref(false)
 const badges = ref<UserBadge[]>([])
 
+const editingBio = ref(false)      
+const bioInput = ref("")           
+const savingBio = ref(false)       
+const bioError = ref("")           
+
 onMounted(async () => {
   if (!user.value) return   // not logged in → template shows a message
   loading.value = true
@@ -29,6 +34,28 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+function startBioEdit() {
+  bioInput.value = profile.value?.Bio ?? ""   // prefill with current bio (or empty)
+  bioError.value = ""
+  editingBio.value = true
+}
+
+async function saveBio() {
+  if (!user.value) return
+  savingBio.value = true
+  bioError.value = ""
+  try {
+    await usersServices.updateBio(user.value.id, bioInput.value)
+    if (profile.value) profile.value.Bio = bioInput.value   
+    editingBio.value = false
+  } catch (err) {
+    bioError.value = "Could not save bio"
+    console.error(err)
+  } finally {
+    savingBio.value = false
+  }
+}
 </script>
 
 <template>
@@ -45,7 +72,18 @@ onMounted(async () => {
         <div class="card-header bg-dark text-white">{{ profile.UserName }}'s profile</div>
         <div class="card-body">
           <p><strong>Member since:</strong> {{ profile.SignupDate }}</p>
-          <p><strong>Bio:</strong> {{ profile.Bio || "No bio yet." }}</p> <!--mmmm siia kuskile tuleb badges-->
+          <div v-if="editingBio">
+            <textarea class="form-control mb-2" v-model="bioInput" rows="3"></textarea>
+            <p v-if="bioError" class="text-danger mb-0">{{ bioError }}</p>
+            <button class="btn btn-success btn-sm me-2" :disabled="savingBio" @click="saveBio">
+              {{ savingBio ? "Saving…" : "Save" }}
+            </button>
+            <button class="btn btn-secondary btn-sm" @click="editingBio = false">Cancel</button>
+          </div>
+          <div v-else>
+            <p class="mb-1"><strong>Bio:</strong> {{ profile.Bio || "No bio yet." }}</p>
+            <button class="btn btn-sm btn-outline-secondary" @click="startBioEdit">Edit bio</button>
+          </div>
         </div>
       </div>
       <div class="card shadow-sm mt-4">
