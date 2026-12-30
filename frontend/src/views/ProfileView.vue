@@ -41,7 +41,7 @@ onMounted(async () => {
         <div class="card-header bg-dark text-white">{{ profile.UserName }}'s profile</div>
         <div class="card-body">
           <p><strong>Member since:</strong> {{ profile.SignupDate }}</p>
-          <p><strong>Bio:</strong> {{ profile.Bio || "No bio yet." }}</p>
+          <p><strong>Bio:</strong> {{ profile.Bio || "No bio yet." }}</p> <!--mmmm siia kuskile tuleb badges-->
         </div>
       </div>
     </div>

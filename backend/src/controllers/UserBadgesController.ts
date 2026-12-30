@@ -106,6 +106,9 @@ const UserBadgesController = {
                 error: "Failed to remove badge assignment"
             });
         }
+    },
+    async getByUserId(req: Request, res: Response) {
+        
     }
 };
 

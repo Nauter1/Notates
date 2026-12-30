@@ -41,7 +41,7 @@ async  function loadBadge(){
     }
     try {
         const badge = await badgesServices.getById(props.badgeId)
-        form.value = {
+        form.value = { //miks siin error on
             Title: badge.Title,
             Description: badge.Description,
             id: badge.id,
