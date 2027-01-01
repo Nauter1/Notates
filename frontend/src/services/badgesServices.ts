@@ -23,10 +23,10 @@ export const badgesServices = {
        return request<BadgeSummary[]>("/badges") 
     },
     getById(id: string): Promise<Badge> {
-       return request<Badge>("/badges") 
+       return request<Badge>(`/badges/${id}`) 
     },
     create(badge:BadgeInput): Promise<void> {
-        return request<void>("/badges", {
+        return request<void>("/badges/", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

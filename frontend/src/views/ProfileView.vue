@@ -5,6 +5,7 @@ import { usersServices } from "@/services/usersServices.ts"
 import type { User } from "@/types/User"
 import { badgesServices } from "@/services/badgesServices"
 import type { UserBadge } from "@/types/Badges"
+import BadgeModal from "@/components/BadgeModal.vue"
 
 const { user } = useAuth()
 
@@ -22,6 +23,8 @@ const bioError = ref("")
 const avatarInput = ref<HTMLInputElement | null>(null)
 const avatarError = ref("")
 const API_URL = import.meta.env.VITE_BACKEND_URL
+
+const selectedBadge = ref<UserBadge | null>(null)
 
 onMounted(async () => {
   if (!user.value) return   // not logged in → template shows a message
@@ -131,12 +134,15 @@ async function uploadAvatar(event: Event) {
             <p class="text-muted mb-0">This account helps run Notates.</p>
           </div>
           <div v-for="badge in badges" :key="badge.id" class="mb-3">
-            <span class="badge bg-primary">{{ badge.Title }}</span>
+            <button type="button" class="badge bg-primary border-0" @click="selectedBadge = badge">
+              {{ badge.Title }}
+            </button>
             <p class="text-muted mb-0">Earned {{ new Date(badge.DateObtained).toLocaleDateString() }}</p>
           </div>
           <p v-if="badges.length === 0" class="text-muted mb-0">No badges yet</p>
         </div>
       </div>
     </div>
+    <BadgeModal v-if="selectedBadge" :badge="selectedBadge" @close="selectedBadge = null" />
   </main>
 </template>

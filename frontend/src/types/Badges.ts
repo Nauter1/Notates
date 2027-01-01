@@ -10,9 +10,9 @@ export interface Badge {
     DateObtained: string,
     JoinDate: string,
     isAdmin: boolean,
-    postCount: Number,
+    postCount: number,
     isPlusMember: boolean,
-    reactionCount: Number,
+    reactionCount: number,
     isVerifiedArtist: boolean,
 }
 export interface BadgeInput {
