@@ -16,6 +16,7 @@ export interface User extends UserSummary {
     ProfileID: string | null,
     CredentialID: string | null,
     Bio: string | null,
+    AvatarURL: string | null,
 }
 
 export interface UserRegister {
