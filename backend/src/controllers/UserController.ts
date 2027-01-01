@@ -167,6 +167,21 @@ const UsersController = {
         await db.users.update({ Bio: req.body.Bio }, { where: { id: userId } });
         return res.status(200).send({ id: userId, Bio: req.body.Bio });
     },
+    async updateAvatar(req: express.Request, res: express.Response) {
+        const userId = req.params.id
+        if (typeof userId !== "string") {
+            return res.status(400).send({ error: "No user id supplied" });
+        }
+        if (userId !== res.locals.userId) {
+            return res.status(403).send({ error: "Access denied" });
+        }
+        if (!req.file) {
+            return res.status(400).send({ error: "No image file recieved" });
+        }
+        const avatarURL = `/uploads/${req.file.filename}`
+        await db.users.update({ AvatarURL: avatarURL }, { where: {id: userId } });
+        return res.status(200).send({ id: userId, AvatarURL: avatarURL});
+    },
     async deleteById(req: express.Request, res: express.Response) {
         const userToBeDeleted = await UsersController.getUser(req, res)
         if (!userToBeDeleted) {

@@ -11,6 +11,7 @@ import NewsController from "../controllers/NewsController.ts";
 import authRoutes from "./authRoutes.ts"
 import jwtAuth from "../controllers/middleware/jwlAuth.ts";
 import UserNewsController from "../controllers/UserNewsController.ts"
+import avatarUpload from "../controllers/middleware/avatarUpload.ts"
 
 export default (app: express.Express): void => {
     //reaktsioonid
@@ -57,6 +58,9 @@ export default (app: express.Express): void => {
 
     app.route("/users/:id/bio")
         .put(jwtAuth, checkRequestBody, UserController.updateBio)
+
+    app.route("/users/:id/avatar")
+        .put(jwtAuth, avatarUpload.single("avatar"), UserController.updateAvatar)
 
     
 

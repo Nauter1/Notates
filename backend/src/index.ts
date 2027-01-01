@@ -50,6 +50,7 @@ app.use("/docs/openapi.json", (req, res)=>{
 })
 
 app.use("/docs",swaggerUI.serve,swaggerUI.setup(swaggerConfig))
+app.use("/uploads", express.static("uploads"))
 appRoutes(app);
 //TODO: installi swaggerile vajalikud paketid
 app.listen(port, async () => {
