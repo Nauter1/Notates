@@ -19,6 +19,10 @@ const bioInput = ref("")
 const savingBio = ref(false)       
 const bioError = ref("")           
 
+const avatarInput = ref<HTMLInputElement | null>(null)
+const avatarError = ref("")
+const API_URL = import.meta.env.VITE_BACKEND_URL
+
 onMounted(async () => {
   if (!user.value) return   // not logged in → template shows a message
   loading.value = true
@@ -56,6 +60,22 @@ async function saveBio() {
     savingBio.value = false
   }
 }
+
+async function uploadAvatar(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file || !user.value) return
+  avatarError.value = ""
+  try {
+    const result = await usersServices.updateAvatar(user.value.id, file)
+    if (profile.value) profile.value.AvatarURL = result.AvatarURL
+  } catch (err) {
+    avatarError.value = "Could not upload picture, what the hell bucko"
+    console.error(err)
+  } finally {
+    input.value = ""
+  }
+}
 </script>
 
 <template>
@@ -71,6 +91,23 @@ async function saveBio() {
       <div class="card shadow-sm">
         <div class="card-header bg-dark text-white">{{ profile.UserName }}'s profile</div>
         <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <img v-if="profile.AvatarURL" :src="API_URL + profile.AvatarURL"
+                 class="rounded-circle me-3" width="96" height="96" alt="Profile picture">
+            <div v-else class="rounded-circle bg-secondary d-flex align-items-center justify-content-center me-3"
+                 style="width:96px;height:96px">
+              <span class="fs-4 text-white">{{ profile.UserName.charAt(0).toUpperCase() }}</span>
+            </div>
+            <div>
+              <input ref="avatarInput" type="file" class="d-none"
+                     accept="image/png,image/jpeg,image/webp,image/gif"
+                     @change="uploadAvatar">
+              <button class="btn btn-sm btn-outline-secondary" @click="avatarInput?.click()">
+                Change picture
+              </button>
+              <p v-if="avatarError" class="text-danger mb-0 mt-1">{{ avatarError }}</p>
+            </div>
+          </div>
           <p><strong>Member since:</strong> {{ profile.SignupDate }}</p>
           <div v-if="editingBio">
             <textarea class="form-control mb-2" v-model="bioInput" rows="3"></textarea>

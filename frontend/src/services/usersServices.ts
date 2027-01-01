@@ -26,5 +26,18 @@ export const usersServices = {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ Bio: bio })
         })
-    }
+    },
+    async updateAvatar(id: string, file: File): Promise<{ AvatarURL: string}> {
+        const formData = new FormData()
+        formData.append("avatar", file)
+        const response = await fetch(`${API_URL}/users/${id}/avatar`, {
+            method: "PUT",
+            credentials: "include",
+            body: formData
+        })
+        if (!response.ok) {
+            throw new Error(`Upload failed, here why: ${response.status}`)
+        }
+        return response.json()
+    },
 }
