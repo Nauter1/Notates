@@ -17,6 +17,7 @@ export class User extends Model<InferAttributes<User>, InferCreationAttributes<U
   declare ProfileID: CreationOptional<string | null>;
   declare CredentialID: CreationOptional<string | null>;
   declare Bio: CreationOptional<string | null>;
+  declare AvatarURL: CreationOptional<string | null>;
   
   // Süsteemsed väljad, mis tekivad automaatselt
   declare createdAt: CreationOptional<Date>;
@@ -72,6 +73,10 @@ export default function initUserModel(sequelize: Sequelize) {
       },
       Bio: {
         type: DataTypes.TEXT,
+        allowNull: true,
+      },
+      AvatarURL: {
+        type: DataTypes.STRING,
         allowNull: true,
       },
       createdAt: DataTypes.DATE,
